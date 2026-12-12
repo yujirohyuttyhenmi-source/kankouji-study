@@ -520,7 +520,7 @@ function finish(){
   ${z.qs.some((q,i)=>z.ans[i]!==q.a)?`<button class="btn acc" id="rw" type="button" style="margin-bottom:12px">間違えた問題だけ解き直す</button>`:''}
   ${Object.keys(byC).length>1?`<div class="card"><h3 style="margin-top:0">単元別の結果</h3><div class="bars">${Object.entries(byC).map(([k,v])=>`<div class="b"><span>${esc(k)}</span><div class="t"><i class="${v[0]/v[1]<.6?'lo':''}" style="width:${v[0]/v[1]*100}%"></i></div><span class="p">${v[0]}/${v[1]}</span></div>`).join('')}</div></div>`:''}
   </div><div>
-  <h3 style="margin-top:0">解答一覧</h3><div class="card list">${z.qs.map((q,i)=>{const o=z.ans[i]===q.a;return`<div class="it"><span class="mk ${o?'o':'x'}">${o?'○':'×'}</span><div><div>${esc(q.q)}</div><div class="note">あなた：${z.ans[i]==null?'未解答':(q.t==='ox'?q.o[z.ans[i]]:MARK[z.ans[i]])}　正解：${q.t==='ox'?q.o[q.a]:MARK[q.a]+'. '+esc(q.o[q.a])}</div><details><summary>解説</summary><div class="note" style="color:var(--ink)">${esc(q.e)||'（解説なし）'}</div></details></div></div>`}).join('')}</div>
+  <h3 style="margin-top:0">解答一覧</h3><div class="card list">${z.qs.map((q,i)=>{const o=z.ans[i]===q.a;return`<div class="it"><span class="mk ${o?'o':'x'}">${o?'○':'×'}</span><div><div>${rbadge(q.r,q.f)}</div><div>${esc(q.q)}</div><div class="note">あなた：${z.ans[i]==null?'未解答':(q.t==='ox'?q.o[z.ans[i]]:MARK[z.ans[i]])}　正解：${q.t==='ox'?q.o[q.a]:MARK[q.a]+'. '+esc(q.o[q.a])}</div><details><summary>解説</summary><div class="note" style="color:var(--ink)">${esc(q.e)||'（解説なし）'}</div></details></div></div>`}).join('')}</div>
   </div></div>`;
   const qs=z.qs,wr=z.qs.filter((q,i)=>z.ans[i]!==q.a);
   $('#ra').onclick=()=>start(z.exam?qs:shuffle(qs),z.title,z.back,z.bestKey);
