@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>管工事施工管理技士 問題ドリル</title>
-<meta name="claude:search" content="1級・2級管工事施工管理技士の第一次検定向けの学習サイト。分野別の4択問題と一問一答を解いて解説を読み、間違えた問題だけを復習し、本試験形式の模試や自分で登録した年度別過去問に挑戦できる。正答率や学習記録はブラウザに保存され、重要用語のまとめページもある。スマホ用（下部タブ・片手操作）とPC用（左メニュー・2段組み・キーボード操作）の表示を切り替えられ、ふせんでの絞り込み、中断と再開、週の目標もある問題集アプリ風。">
+<meta name="claude:search" content="1級・2級管工事施工管理技士の第一次検定向けの学習サイト。分野別の4択問題と一問一答を解いて解説を読み、間違えた問題だけを復習し、本試験形式の模試や自分で登録した年度別過去問に挑戦できる。正答率や学習記録はブラウザに保存され、重要用語のまとめページもある。スマホ用（下部タブ・片手操作）とPC用（左メニュー・2段組み・キーボード操作）の表示を切り替えられ、ふせんでの絞り込み、中断と再開、週の目標、出題傾向にもとづく重要度ランク（A最頻出・B頻出・C基本）での絞り込みもある問題集アプリ風。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
@@ -73,6 +73,8 @@ h3{font-size:16px;margin:22px 0 10px;color:var(--sub);font-weight:700}
 .prog{flex:1;height:8px;background:var(--chip);border-radius:6px;overflow:hidden}
 .prog i{display:block;height:100%;background:var(--acc);transition:width .2s}
 .qn{font-size:14px;color:var(--sub);font-variant-numeric:tabular-nums}
+.rk{display:inline-block;font-size:12.5px;font-weight:700;border-radius:6px;padding:2px 8px;margin-right:6px;border:1.5px solid}
+.rkA{color:var(--acc);border-color:var(--acc);background:light-dark(#fff3ec,#2e1d14)}.rkB{color:var(--main);border-color:var(--main)}.rkC{color:var(--sub);border-color:var(--line)}
 .tag{display:inline-block;font-size:12.5px;background:var(--chip);border-radius:6px;padding:2px 8px;margin-right:6px;color:var(--sub)}
 .qtext{font-size:17.5px;line-height:1.7;margin:10px 0 16px;font-weight:500}
 .opts{display:grid;gap:10px}
@@ -187,7 +189,7 @@ const K='kk_v1';
 let S={lv:1,st:{},log:{},imp:[],flag:{},goal:100,dv:'auto',drill:{t:'mc',cs:[],n:10,m:'shuffle'}};
 try{const r=localStorage.getItem(K);if(r)S=Object.assign(S,JSON.parse(r))}catch(e){}
 S.flag=S.flag||{};S.goal=S.goal||100;S.dv=S.dv||'auto';
-S.drill=Object.assign({t:'mc',cs:[],n:10,m:'shuffle'},S.drill||{});if(!Array.isArray(S.drill.cs))S.drill.cs=[];
+S.drill=Object.assign({t:'mc',cs:[],n:10,m:'shuffle',rk:'all'},S.drill||{});if(!Array.isArray(S.drill.cs))S.drill.cs=[];
 const save=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}};
 const dkey=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
 const today=()=>dkey(new Date());
@@ -204,7 +206,11 @@ const BASE=[
   ...(window.MC||[]).map((x,i)=>mix({id:'m'+i,t:'mc',c:x.c,l:x.l,q:x.q,o:x.o,a:x.a,e:x.e})),
   ...(window.OX||[]).map((x,i)=>({id:'x'+i,t:'ox',c:x[0],l:x[1],q:x[2],a:x[3]?0:1,o:['○','×'],e:x[4]}))
 ];
-const impQs=()=>S.imp.map(x=>({id:x.id,t:'mc',c:x.c||'',l:x.lv,q:x.q,o:x.o,a:x.a,e:x.e||'',yr:x.yr,no:x.no}));
+const rankOf=t=>{for(const [r,re] of (window.RANKS||[]))if(re.test(t))return r;return 'C'};
+BASE.forEach(q=>{q.r=rankOf(q.q)});
+const RK={A:'A 最頻出',B:'B 頻出',C:'C 基本'};
+const rbadge=r=>r?`<span class="rk rk${r}">${RK[r]}</span>`:'';
+const impQs=()=>S.imp.map(x=>({id:x.id,t:'mc',c:x.c||'',l:x.lv,q:x.q,o:x.o,a:x.a,e:x.e||'',yr:x.yr,no:x.no,r:rankOf(x.q)}));
 const allQs=()=>[...BASE,...impQs()];
 const byId=id=>allQs().find(q=>q.id===id);
 const inLv=q=>q.yr?q.l===S.lv:(q.l===0||q.l===S.lv);
@@ -275,6 +281,7 @@ V.home=()=>{
   </div>
   <div class="row2" style="margin-bottom:12px">
     <button class="btn" id="go10" type="button">ランダム10問</button>
+    <button class="btn" id="goA" type="button" style="grid-column:1/-1;order:-1;background:var(--acc)">頻出（重要度A）を10問解く</button>
     <button class="btn acc" id="gorv" type="button" ${rv?'':'disabled'}>復習 ${rv}問</button>
   </div>
   <div class="card goal"><div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px"><b>今週の目標</b><span><b style="font-size:22px">${wk}</b><span class="muted"> / ${S.goal}問</span></span></div>
@@ -284,11 +291,15 @@ V.home=()=>{
   ${days.map(x=>`<div class="${x.k===today()?'td':''}"><span>${x.n||''}</span><i style="height:${x.n/mx*80}%"></i><span>${x.lab}</span></div>`).join('')}
   </div></div>
   </div><div>
+  <div class="card"><h3 style="margin-top:0">重要度別の正答率（${S.lv}級）</h3><div class="bars">
+  ${['A','B','C'].map(r=>{const rq=qs.filter(q=>q.r===r);let a=0,b=0,d=0;rq.forEach(q=>{const s=S.st[q.id];if(s){a+=s.c;b+=s.w;d++}});const p=a+b?Math.round(a/(a+b)*100):null;return `<div class="b"><span>${rbadge(r)}<br><small class="muted">${d}/${rq.length}問</small></span><div class="t"><i class="${p!==null&&p<60?'lo':''}" style="width:${p??0}%"></i></div><span class="p">${p===null?'—':p+'%'}</span></div>`}).join('')}
+  </div><p class="note">重要度は過去の出題傾向から付けた目安です。A＝ほぼ毎年出る最頻出テーマ、B＝よく出るテーマ、C＝基本・ときどき出るテーマ。</p></div>
   <div class="card"><h3 style="margin-top:0">単元別の成績（${S.lv}級）</h3><div class="bars">
   ${cats.map(x=>`<div class="b"><span>${esc(short(x.n))}<br><small class="muted">${x.d}/${x.all}問</small></span><div class="t"><i class="${x.p!==null&&x.p<60?'lo':''}" style="width:${x.p??0}%"></i></div><span class="p">${x.p===null?'—':x.p+'%'}</span></div>`).join('')}
   </div><p class="note">棒は正答率、小さい数字は解いた問題数。60%未満はオレンジで表示します（合格基準の目安は60%）。</p></div>
   </div></div>
   <p class="note">表示は右上のボタンで「自動・スマホ・PC」を切り替えられます。学習記録はこのブラウザ内にだけ保存されます。<button type="button" id="reset" style="border:0;background:none;color:var(--ng);text-decoration:underline;padding:8px 0;min-height:44px">記録をリセット</button></p>`;
+  $('#goA').onclick=()=>start(shuffle(pool().filter(q=>q.r==='A')).slice(0,10),'頻出（重要度A）','home');
   $('#go10').onclick=()=>start(shuffle(pool()).slice(0,10),'ランダム10問','home');
   $('#gorv').onclick=()=>start(shuffle(reviewIds().map(byId)),'復習','review');
   if(R0)$('#res').onclick=()=>resume();
@@ -299,7 +310,7 @@ V.home=()=>{
 const MODES=[['normal','ノーマル','毎回同じ順番で出題します。'],['shuffle','シャッフル','順番をランダムにして出題します。'],['new','未実施','まだ解いていない問題だけを出題します。'],['miss','ミス','赤・黄のふせんが付いた問題だけを出題します。']];
 V.drill=()=>{
   const d=S.drill;
-  const target=()=>{let p=pool(d.t).filter(q=>!d.cs.length||d.cs.includes(q.c));
+  const target=()=>{let p=pool(d.t).filter(q=>(!d.cs.length||d.cs.includes(q.c))&&(d.rk==='all'||d.rk.includes(q.r)));
     if(d.m==='new')p=p.filter(q=>!S.st[q.id]);if(d.m==='miss')p=p.filter(q=>'ry'.includes(tagOf(q.id)||'-'));return p};
   const p=target();
   app.innerHTML=`<h2>分野別演習</h2>
@@ -311,14 +322,16 @@ V.drill=()=>{
     <label>出題モード</label>
     <div class="seg" id="md">${MODES.map(m=>`<button data-v="${m[0]}" type="button">${m[1]}</button>`).join('')}</div>
     <p class="note" style="margin:6px 0 0">${MODES.find(m=>m[0]===d.m)[2]}</p>
+    <label>重要度</label>
+    <div class="seg" id="rkf"><button data-v="all" type="button">すべて</button><button data-v="A" type="button">Aだけ</button><button data-v="AB" type="button">A・B</button></div>
     <label>問題数</label>
     <div class="seg" id="nu"><button data-v="10" type="button">10問</button><button data-v="20" type="button">20問</button><button data-v="0" type="button">全問</button></div>
   </div>
   <div class="dock"><button class="btn" id="st" type="button" ${p.length?'':'disabled'}>スタート（対象 ${p.length}問）</button></div>`;
   const mark=(id,v)=>app.querySelectorAll(id+' button').forEach(b=>b.classList.toggle('on',b.dataset.v==String(v)));
-  mark('#ty',d.t);mark('#md',d.m);mark('#nu',d.n);
+  mark('#ty',d.t);mark('#md',d.m);mark('#nu',d.n);mark('#rkf',d.rk);
   const bind=(id,k,num)=>app.querySelectorAll(id+' button').forEach(b=>b.onclick=()=>{d[k]=num?+b.dataset.v:b.dataset.v;save();V.drill()});
-  bind('#ty','t');bind('#md','m');bind('#nu','n',1);
+  bind('#ty','t');bind('#md','m');bind('#nu','n',1);bind('#rkf','rk');
   app.querySelectorAll('#ca button').forEach(b=>b.onclick=()=>{const v=b.dataset.v;if(!v)d.cs=[];else d.cs=d.cs.includes(v)?d.cs.filter(x=>x!==v):[...d.cs,v];save();V.drill()});
   $('#st').onclick=()=>{let qs=target();if(d.m!=='normal')qs=shuffle(qs);if(d.n)qs=qs.slice(0,d.n);
     start(qs,(d.cs.length===1?short(CN[d.cs[0]]):d.cs.length?'選択単元':'全単元')+'・'+(d.t==='mc'?'4択':'一問一答'),'drill')};
@@ -334,7 +347,7 @@ V.review=()=>{
     <button type="button" data-v="ry">赤＋黄 ${cnt('r')+cnt('y')}</button><button type="button" data-v="r"><span class="fl r"></span>赤 ${cnt('r')}</button><button type="button" data-v="y"><span class="fl y"></span>黄 ${cnt('y')}</button><button type="button" data-v="b"><span class="fl b"></span>青 ${cnt('b')}</button>
   </div>
   ${qs.length?`<div class="dock" style="margin-bottom:12px"><button class="btn acc" id="rv" type="button">この${qs.length}問を解き直す</button></div>
-  <div class="card list">${qs.map(q=>`<div class="it"><span class="fl ${tagOf(q.id)}" style="margin-top:6px"></span><div><span class="tag">${q.yr?esc(q.yr):esc(short(CN[q.c]))}</span><div style="margin-top:4px">${esc(q.q)}</div><details><summary>正解と解説</summary><div class="note" style="color:var(--ink)"><b>正解：${q.t==='ox'?q.o[q.a]:MARK[q.a]+'. '+esc(q.o[q.a])}</b><br>${esc(q.e)}</div></details></div></div>`).join('')}</div>`
+  <div class="card list">${qs.map(q=>`<div class="it"><span class="fl ${tagOf(q.id)}" style="margin-top:6px"></span><div>${rbadge(q.r)}<span class="tag">${q.yr?esc(q.yr):esc(short(CN[q.c]))}</span><div style="margin-top:4px">${esc(q.q)}</div><details><summary>正解と解説</summary><div class="note" style="color:var(--ink)"><b>正解：${q.t==='ox'?q.o[q.a]:MARK[q.a]+'. '+esc(q.o[q.a])}</b><br>${esc(q.e)}</div></details></div></div>`).join('')}</div>`
   :`<div class="card empty"><p style="font-size:17px;color:var(--ink);margin:0 0 6px">該当する問題はありません</p><p style="margin:0">演習で間違えた問題は赤いふせんが付いてここに集まります。</p></div>`}`;
   app.querySelectorAll('#rf button').forEach(b=>{b.classList.toggle('on',b.dataset.v===f);b.onclick=()=>{S.rf=b.dataset.v;save();V.review()}});
   if(qs.length)$('#rv').onclick=()=>start(shuffle(qs),'復習','review');
@@ -417,15 +430,17 @@ V.terms=()=>{
   app.innerHTML=`<h2>重要用語・暗記ポイント</h2>
   <input type="search" id="tq" placeholder="用語を検索（例：トラップ、排煙）" value="${esc(S.tq||'')}">
   <div class="chips" id="tc" style="margin:12px 0"><button type="button" data-v="all">すべて</button>${CATS.filter(c=>(window.TERMS||[]).some(t=>t[0]===c.id)).map(c=>`<button type="button" data-v="${c.id}">${esc(short(c.n))}</button>`).join('')}</div>
+  <div class="seg" id="trk" style="margin-bottom:12px"><button type="button" data-v="all">すべて</button><button type="button" data-v="A">Aだけ</button><button type="button" data-v="AB">A・B</button></div>
   <label style="margin:0 0 10px"><input type="checkbox" id="th" ${S.th?'checked':''} style="width:20px;height:20px;vertical-align:-4px;margin-right:6px">説明を隠して暗記チェック（タップで表示）</label>
   <div class="card ${S.th?'hide':''}" id="tl"></div>`;
   const draw=()=>{const q=(S.tq||'').trim().toLowerCase();
-    const r=(window.TERMS||[]).filter(t=>(f==='all'||t[0]===f)&&(!q||(t[1]+t[2]).toLowerCase().includes(q)));
-    $('#tl').innerHTML=r.length?r.map(t=>`<div class="term"><b>${esc(t[1])}</b><span class="tag" style="margin-top:4px">${esc(short(CN[t[0]]))}</span><p>${esc(t[2])}</p></div>`).join(''):'<p class="empty">該当する用語がありません</p>';
+    const tr=S.trk||'all',ro={A:0,B:1,C:2};const r=(window.TERMS||[]).map(t=>[...t,rankOf(t[1]+' '+t[2])]).filter(t=>(f==='all'||t[0]===f)&&(tr==='all'||tr.includes(t[3]))&&(!q||(t[1]+t[2]).toLowerCase().includes(q))).sort((a,b)=>ro[a[3]]-ro[b[3]]);
+    $('#tl').innerHTML=r.length?r.map(t=>`<div class="term"><b>${esc(t[1])}</b>${rbadge(t[3])}<span class="tag" style="margin-top:4px">${esc(short(CN[t[0]]))}</span><p>${esc(t[2])}</p></div>`).join(''):'<p class="empty">該当する用語がありません</p>';
     $('#tl').querySelectorAll('p').forEach(p=>p.onclick=()=>p.classList.toggle('show'));};
   draw();
   $('#tq').oninput=e=>{S.tq=e.target.value;save();draw()};
   app.querySelectorAll('#tc button').forEach(b=>{b.classList.toggle('on',b.dataset.v===f);b.onclick=()=>{S.tf=b.dataset.v;save();V.terms()}});
+  app.querySelectorAll('#trk button').forEach(b=>{b.classList.toggle('on',b.dataset.v===(S.trk||'all'));b.onclick=()=>{S.trk=b.dataset.v;save();V.terms()}});
   $('#th').onchange=e=>{S.th=e.target.checked;save();$('#tl').classList.toggle('hide',S.th)};
 };
 
@@ -444,7 +459,7 @@ function drawQ(){
   const answered=z.ans.filter(x=>x!=null).length, okN=z.qs.filter((x,i)=>z.ans[i]===x.a).length;
   app.innerHTML=`<div class="qtop"><button class="x" id="qx" type="button" aria-label="中断する">×</button><div class="prog"><i style="width:${z.i/z.qs.length*100}%"></i></div><span class="qn">${z.i+1}/${z.qs.length}</span>
   <button class="fs ${S.flag[q.id]?'on':''}" id="qf" type="button" aria-label="黄色のふせん"><svg viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4-6 4z"/></svg></button></div>
-  <div style="display:flex;justify-content:space-between;gap:8px;align-items:center;flex-wrap:wrap"><div><span class="tag">${esc(z.title)}</span>${q.yr?`<span class="tag">${esc(q.yr)}${q.no?' No.'+esc(q.no):''}</span>`:''}${q.c&&CN[q.c]?`<span class="tag">${esc(short(CN[q.c]))}</span>`:''}</div>
+  <div style="display:flex;justify-content:space-between;gap:8px;align-items:center;flex-wrap:wrap"><div>${rbadge(q.r)}<span class="tag">${esc(z.title)}</span>${q.yr?`<span class="tag">${esc(q.yr)}${q.no?' No.'+esc(q.no):''}</span>`:''}${q.c&&CN[q.c]?`<span class="tag">${esc(short(CN[q.c]))}</span>`:''}</div>
   ${z.exam?`<span class="live">解答済み ${answered}/${z.qs.length}</span>`:`<span class="live">正解 ${okN}/${answered}${answered?`（${Math.round(okN/answered*100)}%）`:''}</span>`}</div>
   <div class="qwrap"><div>
   <div class="qtext">${esc(q.q)}</div>
