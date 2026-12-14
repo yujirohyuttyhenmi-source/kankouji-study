@@ -75,6 +75,7 @@ h3{font-size:16px;margin:22px 0 10px;color:var(--sub);font-weight:700}
 .qn{font-size:14px;color:var(--sub);font-variant-numeric:tabular-nums}
 .rk{display:inline-block;font-size:12.5px;font-weight:700;border-radius:6px;padding:2px 8px;margin-right:6px;border:1.5px solid}
 .ev{font-size:12px;color:var(--sub);margin-right:6px;white-space:nowrap}
+.rec{display:block;margin-top:8px;font-size:12.5px;color:var(--sub)}
 .evq{font-size:13px;color:var(--sub);margin:6px 0 0}
 .fq summary{cursor:pointer;padding:2px 0}.fq table{width:100%;border-collapse:collapse;font-size:14px;margin-top:6px}
 .fq th,.fq td{text-align:left;padding:6px 4px;border-bottom:1px solid var(--line);vertical-align:middle}.fq td.num{white-space:nowrap;text-align:right}.fq th:not(:first-child){text-align:right}
@@ -469,7 +470,7 @@ function resume(){const r=S.resume;if(!r)return;const qs=r.ids.map(byId).filter(
   quiz={qs,title:r.title,back:r.back,exam:r.exam,bestKey:r.bestKey,i:Math.min(r.i,qs.length-1),ans:r.ans||[],t0:r.t0||Date.now()};drawQ();window.scrollTo(0,0)}
 function drawQ(){
   const z=quiz,q=z.qs[z.i],a=z.ans[z.i],shown=a!=null&&!z.exam,isOx=q.t==='ox';
-  const res=`<div class="res ${a===q.a?'ok':'ng'}"><b>${a===q.a?'正解':'不正解'}　正解は ${isOx?q.o[q.a]:MARK[q.a]}</b>${esc(q.e)||'（解説なし）'}</div>`;
+  const res=`<div class="res ${a===q.a?'ok':'ng'}"><b>${a===q.a?'正解':'不正解'}　正解は ${isOx?q.o[q.a]:MARK[q.a]}</b>${esc(q.e)||'（解説なし）'}${S.st[q.id]?`<small class="rec">この問題の記録：正解${S.st[q.id].c}回・不正解${S.st[q.id].w}回</small>`:''}</div>`;
   const answered=z.ans.filter(x=>x!=null).length, okN=z.qs.filter((x,i)=>z.ans[i]===x.a).length;
   app.innerHTML=`<div class="qtop"><button class="x" id="qx" type="button" aria-label="中断する">×</button><div class="prog"><i style="width:${z.i/z.qs.length*100}%"></i></div><span class="qn">${z.i+1}/${z.qs.length}</span>
   <button class="fs ${S.flag[q.id]?'on':''}" id="qf" type="button" aria-label="黄色のふせん"><svg viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4-6 4z"/></svg></button></div>
