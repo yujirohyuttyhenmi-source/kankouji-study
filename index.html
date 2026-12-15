@@ -515,7 +515,7 @@ function finish(){
   if(z.bestKey){S.best=S.best||{};S.best[z.bestKey]=Math.max(S.best[z.bestKey]||0,p)}save();
   const m=Math.max(1,Math.round((Date.now()-z.t0)/60000));
   const byC={};z.qs.forEach((q,i)=>{const k=q.c&&CN[q.c]?short(CN[q.c]):'その他';byC[k]=byC[k]||[0,0];byC[k][1]++;if(z.ans[i]===q.a)byC[k][0]++});
-  app.innerHTML=`<div class="homegrid"><div><div class="card score"><div class="muted">${esc(z.title)}</div><div class="big">${ok}<span style="font-size:24px">/${z.qs.length}</span></div><div style="font-size:18px">正答率 ${p}%　・　約${m}分</div>
+  app.innerHTML=`<div class="homegrid"><div><div class="card score"><div class="muted">${esc(z.title)}</div><div class="big">${ok}<span style="font-size:24px">/${z.qs.length}</span></div><div style="font-size:18px">正答率 ${p}%　・　約${m}分</div>${(()=>{const aq=z.qs.map((q,i)=>[q,i]).filter(([q])=>q.r==='A');return aq.length?`<div class="muted" style="font-size:14px;margin-top:4px">うち頻出（重要度A）：${aq.filter(([q,i])=>z.ans[i]===q.a).length}/${aq.length}問正解</div>`:''})()}
   <span class="pass" style="background:${p>=60?'var(--okbg)':'var(--ngbg)'};color:${p>=60?'var(--ok)':'var(--ng)'}">${p>=60?'合格ライン到達':'あと '+(Math.ceil(z.qs.length*0.6)-ok)+'問で合格ライン'}</span></div>
   <div class="row2" style="margin-bottom:12px"><button class="btn" id="ra" type="button">もう一度</button><button class="btn sec" id="rb" type="button">戻る</button></div>
   ${z.qs.some((q,i)=>z.ans[i]!==q.a)?`<button class="btn acc" id="rw" type="button" style="margin-bottom:12px">間違えた問題だけ解き直す</button>`:''}
