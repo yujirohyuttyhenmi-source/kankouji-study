@@ -294,6 +294,7 @@ V.home=()=>{
     <button class="btn" id="go10" type="button">ランダム10問</button>
     <button class="btn" id="goA" type="button" style="grid-column:1/-1;order:-1;background:var(--acc);flex-direction:column;gap:2px">頻出（重要度A）を10問解く<small style="display:block;font-weight:400;font-size:12px;opacity:.9">未解答・ミスした問題を優先</small></button>
     <button class="btn acc" id="gorv" type="button" ${rv?'':'disabled'}>復習 ${rv}問</button>
+    <button class="btn sec" id="gox" type="button" style="grid-column:1/-1">一問一答（○×）を10問</button>
   </div>
   <div class="card goal"><div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px"><b>今週の目標</b><span><b style="font-size:22px">${wk}</b><span class="muted"> / ${S.goal}問</span></span></div>
     <div class="t"><i style="width:${gp}%"></i></div>
@@ -312,6 +313,7 @@ V.home=()=>{
   <p class="note">表示は右上のボタンで「自動・スマホ・PC」を切り替えられます。学習記録はこのブラウザ内にだけ保存されます。<button type="button" id="reset" style="border:0;background:none;color:var(--ng);text-decoration:underline;padding:8px 0;min-height:44px">記録をリセット</button></p>`;
   $('#goFq').onclick=()=>{S.fqo=true;save()};
   $('#goA').onclick=()=>{const sc=q=>{const s=S.st[q.id];return !s?0:(s.last===0?1:2)};start(shuffle(pool().filter(q=>q.r==='A')).sort((a,b)=>sc(a)-sc(b)).slice(0,10),'頻出（重要度A）','home')};
+  $('#gox').onclick=()=>start(shuffle(pool('ox')).slice(0,10),'一問一答10問','home');
   $('#go10').onclick=()=>start(shuffle(pool()).slice(0,10),'ランダム10問','home');
   $('#gorv').onclick=()=>start(shuffle(reviewIds().map(byId)),'復習','review');
   if(R0)$('#res').onclick=()=>resume();
