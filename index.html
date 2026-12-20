@@ -353,10 +353,10 @@ V.drill=()=>{
 
 V.review=()=>{
   const f=S.rf||'ry';
-  const qs=allQs().filter(q=>inLv(q)&&f.includes(tagOf(q.id)||'-'));
+  const ro={A:0,B:1,C:2},qs=allQs().filter(q=>inLv(q)&&f.includes(tagOf(q.id)||'-')).sort((x,y)=>(ro[x.r]??3)-(ro[y.r]??3));
   const cnt=k=>allQs().filter(q=>inLv(q)&&tagOf(q.id)===k).length;
   app.innerHTML=`<h2>復習モード</h2>
-  <p class="note" style="margin-top:-4px">解くと自動でふせんが付きます（正解は青、不正解は赤）。問題画面の右上で黄色のふせんを自分で付けられます。</p>
+  <p class="note" style="margin-top:-4px">解くと自動でふせんが付きます（正解は青、不正解は赤）。問題画面の右上で黄色のふせんを自分で付けられます。重要度Aの問題から順に並びます。</p>
   <div class="seg" id="rf" style="margin-bottom:12px">
     <button type="button" data-v="ry">赤＋黄 ${cnt('r')+cnt('y')}</button><button type="button" data-v="r"><span class="fl r"></span>赤 ${cnt('r')}</button><button type="button" data-v="y"><span class="fl y"></span>黄 ${cnt('y')}</button><button type="button" data-v="b"><span class="fl b"></span>青 ${cnt('b')}</button>
   </div>
