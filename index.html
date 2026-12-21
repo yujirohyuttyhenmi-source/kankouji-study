@@ -292,7 +292,7 @@ V.home=()=>{
   </div>
   <div class="row2" style="margin-bottom:12px">
     <button class="btn" id="go10" type="button">ランダム10問</button>
-    <button class="btn" id="goA" type="button" style="grid-column:1/-1;order:-1;background:var(--acc);flex-direction:column;gap:2px">頻出（重要度A）を10問解く<small style="display:block;font-weight:400;font-size:12px;opacity:.9">未解答・ミスした問題を優先</small></button>
+    <button class="btn" id="goA" type="button" style="grid-column:1/-1;order:-1;background:var(--acc);flex-direction:column;gap:2px">頻出（重要度A）を10問解く<small style="display:block;font-weight:400;font-size:12px;opacity:.9">未解答・ミスした問題を優先（Aの未解答 ${pool().filter(q=>q.r==='A'&&!S.st[q.id]).length}問）</small></button>
     <button class="btn acc" id="gorv" type="button" ${rv?'':'disabled'}>復習 ${rv}問</button>
     <button class="btn sec" id="gox" type="button" style="grid-column:1/-1">一問一答（○×）を10問</button>
   </div>
