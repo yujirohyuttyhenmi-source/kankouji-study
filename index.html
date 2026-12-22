@@ -449,6 +449,7 @@ V.terms=()=>{
   <p class="note">出典：${esc(window.FREQ_SRC||'')}。公表された本試験の問題を1問ずつ見出しで分類して数えました（問題文は載せていません）。「回」は10回の試験のうち出題された回数、「問」はその合計問題数です。${S.lv===1?'1級は令和3年度の法規1問だけ見出しを確認できず、集計に入っていません。':''}</p>
   <table><thead><tr><th>テーマ</th><th>${S.lv}級</th><th>${S.lv===1?2:1}級</th></tr></thead><tbody>${(window.FREQ||[]).map(f=>[f,yrsOf(f),cntOf(f)]).filter(x=>x[1]>0).sort((p,q)=>q[1]-p[1]||q[2]-p[2]).map(([f,y,n])=>`<tr><td>${rbadge(rankBy(f))}${esc(f[0])}</td><td class="num">${y}回<small>（${n}問）</small></td><td class="num muted">${S.lv===1?f[4]:f[2]}回</td></tr>`).join('')}</tbody></table></details>
   <label style="margin:0 0 10px"><input type="checkbox" id="th" ${S.th?'checked':''} style="width:20px;height:20px;vertical-align:-4px;margin-right:6px">説明を隠して暗記チェック（タップで表示）</label>
+  <button type="button" class="btn sec" id="tshuf" style="margin:0 0 10px;min-height:40px;font-size:14px">表示中の用語をシャッフル</button>
   <div class="card ${S.th?'hide':''}" id="tl"></div>`;
   const draw=()=>{const q=(S.tq||'').trim().toLowerCase();
     const tr=S.trk||'all',ro={A:0,B:1,C:2};const r=(window.TERMS||[]).map(t=>{const f=termFreq(t);return [...t,rankBy(f),f]}).filter(t=>(f==='all'||t[0]===f)&&(tr==='all'||tr.includes(t[3]))&&(!q||(t[1]+t[2]).toLowerCase().includes(q))).sort((a,b)=>ro[a[3]]-ro[b[3]]);
@@ -459,6 +460,7 @@ V.terms=()=>{
   app.querySelectorAll('#tc button').forEach(b=>{b.classList.toggle('on',b.dataset.v===f);b.onclick=()=>{S.tf=b.dataset.v;save();V.terms()}});
   app.querySelectorAll('#trk button').forEach(b=>{b.classList.toggle('on',b.dataset.v===(S.trk||'all'));b.onclick=()=>{S.trk=b.dataset.v;save();V.terms()}});
   $('#fq').ontoggle=e=>{S.fqo=e.target.open;save()};
+  $('#tshuf').onclick=()=>{const l=$('#tl'),its=[...l.querySelectorAll('.term')];shuffle(its).forEach(x=>l.appendChild(x))};
   $('#th').onchange=e=>{S.th=e.target.checked;save();$('#tl').classList.toggle('hide',S.th)};
 };
 
