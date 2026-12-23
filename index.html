@@ -296,7 +296,7 @@ V.home=()=>{
     <button class="btn acc" id="gorv" type="button" ${rv?'':'disabled'}>復習 ${rv}問</button>
     <button class="btn sec" id="gox" type="button" style="grid-column:1/-1">一問一答（○×）を10問</button>
   </div>
-  <div class="card goal"><div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px"><b>今週の目標</b><span><b style="font-size:22px">${wk}</b><span class="muted"> / ${S.goal}問</span></span></div>
+  <div class="card goal"><div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px"><b>今週の目標${(()=>{const d=new Date();if(!(S.log[dkey(d)]||{}).n)d.setDate(d.getDate()-1);let s=0;while((S.log[dkey(d)]||{}).n){s++;d.setDate(d.getDate()-1)}return s?`<small class="muted" style="font-weight:400;margin-left:8px">連続${s}日</small>`:''})()}</b><span><b style="font-size:22px">${wk}</b><span class="muted"> / ${S.goal}問</span></span></div>
     <div class="t"><i style="width:${gp}%"></i></div>
     <div class="seg" id="gl">${[50,100,200,300].map(g=>`<button type="button" data-v="${g}" class="${S.goal===g?'on':''}">${g}問</button>`).join('')}</div></div>
   <div class="card"><h3 style="margin-top:0">直近7日間の解答数</h3><div class="week">
