@@ -362,11 +362,12 @@ V.review=()=>{
   <div class="seg" id="rf" style="margin-bottom:12px">
     <button type="button" data-v="ry">赤＋黄 ${cnt('r')+cnt('y')}</button><button type="button" data-v="r"><span class="fl r"></span>赤 ${cnt('r')}</button><button type="button" data-v="y"><span class="fl y"></span>黄 ${cnt('y')}</button><button type="button" data-v="b"><span class="fl b"></span>青 ${cnt('b')}</button>
   </div>
-  ${qs.length?`<div class="dock" style="margin-bottom:12px"><button class="btn acc" id="rv" type="button">この${qs.length}問を解き直す</button></div>
+  ${qs.length?`<div class="dock" style="margin-bottom:12px"><button class="btn acc" id="rv" type="button">この${qs.length}問を解き直す</button>${qs.length>10?'<button class="btn" id="rv10" type="button" style="margin-top:8px">重要度の高い順に10問だけ</button>':''}</div>
   <div class="card list">${qs.map(q=>`<div class="it"><span class="fl ${tagOf(q.id)}" style="margin-top:6px"></span><div>${rbadge(q.r,q.f)}<span class="tag">${q.yr?esc(q.yr):esc(short(CN[q.c]))}</span><div style="margin-top:4px">${esc(q.q)}</div><details><summary>正解と解説</summary><div class="note" style="color:var(--ink)"><b>正解：${q.t==='ox'?q.o[q.a]:MARK[q.a]+'. '+esc(q.o[q.a])}</b><br>${esc(q.e)}</div></details></div></div>`).join('')}</div>`
   :`<div class="card empty"><p style="font-size:17px;color:var(--ink);margin:0 0 6px">該当する問題はありません</p><p style="margin:0">演習で間違えた問題は赤いふせんが付いてここに集まります。</p></div>`}`;
   app.querySelectorAll('#rf button').forEach(b=>{b.classList.toggle('on',b.dataset.v===f);b.onclick=()=>{S.rf=b.dataset.v;save();V.review()}});
   if(qs.length)$('#rv').onclick=()=>start(shuffle(qs),'復習','review');
+  if(qs.length>10)$('#rv10').onclick=()=>start(qs.slice(0,10),'復習（重要度順10問）','review');
 };
 
 /* 過去問のテキスト一括登録 */
