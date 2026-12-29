@@ -79,6 +79,7 @@ h3{font-size:16px;margin:22px 0 10px;color:var(--sub);font-weight:700}
 .cnt{margin-left:4px;font-size:11.5px;opacity:.7}
 .term mark{background:#ffe58a;color:inherit;padding:0 1px;border-radius:2px}
 .ttop{position:fixed;right:14px;bottom:88px;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:#fff;color:var(--main);font-size:20px;box-shadow:0 2px 8px rgba(0,0,0,.15);z-index:20;cursor:pointer}
+#alist.onlyx .okit{display:none}
 .tgo{margin:4px 0 0 6px;font-size:12.5px;padding:3px 10px;border-radius:999px;border:1px solid var(--line);background:none;color:var(--main);cursor:pointer;font-family:inherit}
 .evq{font-size:13px;color:var(--sub);margin:6px 0 0}
 .fq summary{cursor:pointer;padding:2px 0}.fq table{width:100%;border-collapse:collapse;font-size:14px;margin-top:6px}
@@ -533,11 +534,12 @@ function finish(){
   ${z.qs.some((q,i)=>z.ans[i]!==q.a)?`<button class="btn acc" id="rw" type="button" style="margin-bottom:12px">間違えた問題だけ解き直す</button>`:''}
   ${Object.keys(byC).length>1?`<div class="card"><h3 style="margin-top:0">単元別の結果</h3><div class="bars">${Object.entries(byC).map(([k,v])=>`<div class="b"><span>${esc(k)}</span><div class="t"><i class="${v[0]/v[1]<.6?'lo':''}" style="width:${v[0]/v[1]*100}%"></i></div><span class="p">${v[0]}/${v[1]}</span></div>`).join('')}</div></div>`:''}
   </div><div>
-  <h3 style="margin-top:0">解答一覧</h3><div class="card list">${z.qs.map((q,i)=>{const o=z.ans[i]===q.a;return`<div class="it"><span class="mk ${o?'o':'x'}">${o?'○':'×'}</span><div><div>${rbadge(q.r,q.f)}</div><div>${esc(q.q)}</div><div class="note">あなた：${z.ans[i]==null?'未解答':(q.t==='ox'?q.o[z.ans[i]]:MARK[z.ans[i]])}　正解：${q.t==='ox'?q.o[q.a]:MARK[q.a]+'. '+esc(q.o[q.a])}</div><details><summary>解説</summary><div class="note" style="color:var(--ink)">${esc(q.e)||'（解説なし）'}</div></details></div></div>`}).join('')}</div>
+  <h3 style="margin-top:0">解答一覧</h3>${ok<z.qs.length&&ok>0?'<label class="muted" style="display:block;font-size:14px;margin:-4px 0 8px"><input type="checkbox" id="onlyx" style="width:18px;height:18px;vertical-align:-4px;margin-right:6px">間違えた問題だけ表示</label>':''}<div class="card list" id="alist">${z.qs.map((q,i)=>{const o=z.ans[i]===q.a;return`<div class="it${o?' okit':''}"><span class="mk ${o?'o':'x'}">${o?'○':'×'}</span><div><div>${rbadge(q.r,q.f)}</div><div>${esc(q.q)}</div><div class="note">あなた：${z.ans[i]==null?'未解答':(q.t==='ox'?q.o[z.ans[i]]:MARK[z.ans[i]])}　正解：${q.t==='ox'?q.o[q.a]:MARK[q.a]+'. '+esc(q.o[q.a])}</div><details><summary>解説</summary><div class="note" style="color:var(--ink)">${esc(q.e)||'（解説なし）'}</div></details></div></div>`}).join('')}</div>
   </div></div>`;
   const qs=z.qs,wr=z.qs.filter((q,i)=>z.ans[i]!==q.a);
   $('#ra').onclick=()=>start(z.exam?qs:shuffle(qs),z.title,z.back,z.bestKey);
   $('#rb').onclick=()=>{quiz=null;go(z.back)};
+  const ox=$('#onlyx');if(ox)ox.onchange=()=>$('#alist').classList.toggle('onlyx',ox.checked);
   const rw=$('#rw');if(rw)rw.onclick=()=>start(shuffle(wr),'解き直し','review');
   window.scrollTo(0,0);
 }
