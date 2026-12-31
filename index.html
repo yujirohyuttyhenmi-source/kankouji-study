@@ -346,7 +346,7 @@ V.drill=()=>{
     <label>問題数</label>
     <div class="seg" id="nu"><button data-v="10" type="button">10問</button><button data-v="20" type="button">20問</button><button data-v="0" type="button">全問</button></div>
   </div>
-  <div class="dock"><button class="btn" id="st" type="button" ${p.length?'':'disabled'}>スタート（対象 ${p.length}問）</button></div>`;
+  <div class="dock"><button class="btn" id="st" type="button" ${p.length?'':'disabled'}>スタート（対象 ${p.length}問）</button></div>${p.length?'':`<p class="note" style="text-align:center">条件に合う問題がありません。${d.m==='new'?'この条件の問題はすべて解答済みです。':d.m==='miss'?'この条件で間違えた問題はありません。':''}出題モードや重要度、単元を変えてみてください。</p>`}`;
   const mark=(id,v)=>app.querySelectorAll(id+' button').forEach(b=>b.classList.toggle('on',b.dataset.v==String(v)));
   mark('#ty',d.t);mark('#md',d.m);mark('#nu',d.n);mark('#rkf',d.rk);
   const bind=(id,k,num)=>app.querySelectorAll(id+' button').forEach(b=>b.onclick=()=>{d[k]=num?+b.dataset.v:b.dataset.v;save();V.drill()});
