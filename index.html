@@ -80,6 +80,7 @@ h3{font-size:16px;margin:22px 0 10px;color:var(--sub);font-weight:700}
 .term mark{background:#ffe58a;color:inherit;padding:0 1px;border-radius:2px}
 .ttop{position:fixed;right:14px;bottom:88px;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:#fff;color:var(--main);font-size:20px;box-shadow:0 2px 8px rgba(0,0,0,.15);z-index:20;cursor:pointer}
 #alist.onlyx .okit{display:none}
+html.big .qtext{font-size:20.5px}html.big .opt{font-size:18px}html.big .term p{font-size:17px}html.big .term b{font-size:18px}
 .tgo{margin:4px 0 0 6px;font-size:12.5px;padding:3px 10px;border-radius:999px;border:1px solid var(--line);background:none;color:var(--main);cursor:pointer;font-family:inherit}
 .evq{font-size:13px;color:var(--sub);margin:6px 0 0}
 .fq summary{cursor:pointer;padding:2px 0}.fq table{width:100%;border-collapse:collapse;font-size:14px;margin-top:6px}
@@ -249,6 +250,7 @@ const DV={auto:['自動','<rect x="3" y="4" width="13" height="10" rx="1"/><rect
 function applyDv(){
   const pc=S.dv==='pc'||(S.dv==='auto'&&mq.matches);
   document.documentElement.classList.toggle('pc',pc);document.documentElement.classList.toggle('sp',!pc);
+  document.documentElement.classList.toggle('big',!!S.big);
   $('#dvt').textContent=DV[S.dv][0];$('#dvi').innerHTML=DV[S.dv][1];
 }
 $('#dv').onclick=()=>{S.dv={auto:'sp',sp:'pc',pc:'auto'}[S.dv];save();applyDv();toast('表示：'+DV[S.dv][0]+(S.dv==='auto'?'（画面幅で自動）':'用'))};
@@ -314,7 +316,7 @@ V.home=()=>{
   ${cats.map(x=>`<div class="b"><span>${esc(short(x.n))}<br><small class="muted">${x.d}/${x.all}問</small></span><div class="t"><i class="${x.p!==null&&x.p<60?'lo':''}" style="width:${x.p??0}%"></i></div><span class="p">${x.p===null?'—':x.p+'%'}</span></div>`).join('')}
   </div><p class="note">棒は正答率、小さい数字は解いた問題数。60%未満はオレンジで表示します（合格基準の目安は60%）。</p></div>
   </div></div>
-  <p class="note">表示は右上のボタンで「自動・スマホ・PC」を切り替えられます。学習記録はこのブラウザ内にだけ保存されます。<button type="button" id="reset" style="border:0;background:none;color:var(--ng);text-decoration:underline;padding:8px 0;min-height:44px">記録をリセット</button></p>`;
+  <p class="note">表示は右上のボタンで「自動・スマホ・PC」を切り替えられます。学習記録はこのブラウザ内にだけ保存されます。<button type="button" id="bigt" style="border:0;background:none;color:var(--main);text-decoration:underline;padding:8px 0;min-height:44px;margin-right:16px">文字を大きく：${S.big?'オン':'オフ'}</button><button type="button" id="reset" style="border:0;background:none;color:var(--ng);text-decoration:underline;padding:8px 0;min-height:44px">記録をリセット</button></p>`;
   $('#goFq').onclick=()=>{S.fqo=true;save()};
   $('#goA').onclick=()=>{const sc=q=>{const s=S.st[q.id];return !s?0:(s.last===0?1:2)};start(shuffle(pool().filter(q=>q.r==='A')).sort((a,b)=>sc(a)-sc(b)).slice(0,10),'頻出（重要度A）','home')};
   $('#gox').onclick=()=>start(shuffle(pool('ox')).slice(0,10),'一問一答10問','home');
@@ -323,6 +325,7 @@ V.home=()=>{
   {const k=$('#kprv');if(k){k.onclick=()=>go('review');k.onkeydown=e=>{if(e.key==='Enter')go('review')}}}
   if(R0)$('#res').onclick=()=>resume();
   app.querySelectorAll('#gl button').forEach(b=>b.onclick=()=>{S.goal=+b.dataset.v;save();V.home()});
+  $('#bigt').onclick=()=>{S.big=!S.big;save();applyDv();$('#bigt').textContent='文字を大きく：'+(S.big?'オン':'オフ')};
   $('#reset').onclick=()=>{const b=$('#reset');if(b.dataset.ok){S.st={};S.log={};S.flag={};S.resume=null;S.best={};save();toast('記録をリセットしました');V.home()}else{b.dataset.ok=1;b.textContent='もう一度押すとリセット'}};
 };
 
